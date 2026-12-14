@@ -1,0 +1,1923 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Informasi UINMY Batusangkar — AR & Tech Experience</title>
+
+    <!-- Fonts: Poppins & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- QR Scanner Library -->
+    <script
+      src="https://unpkg.com/html5-qrcode"
+      type="text/javascript"
+    ></script>
+
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #020617;
+      }
+      .font-mono-code {
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      .cyber-grid {
+        background-size: 48px 48px;
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(34, 211, 238, 0.05) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(34, 211, 238, 0.05) 1px,
+            transparent 1px
+          );
+      }
+
+      .text-gradient-animate {
+        background: linear-gradient(90deg, #22d3ee, #3b82f6, #a855f7, #22d3ee);
+        background-size: 300% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: gradientFlow 5s linear infinite;
+      }
+      @keyframes gradientFlow {
+        0% {
+          background-position: 0% center;
+        }
+        100% {
+          background-position: 300% center;
+        }
+      }
+
+      .animate-float {
+        animation: floatY 5.5s ease-in-out infinite;
+      }
+      @keyframes floatY {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .typing-cursor::after {
+        content: "▋";
+        animation: blink 0.9s step-start infinite;
+        color: #22d3ee;
+        margin-left: 2px;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      .marquee-track {
+        display: flex;
+        width: max-content;
+        animation: marqueeScroll 26s linear infinite;
+      }
+      .marquee-track:hover {
+        animation-play-state: paused;
+      }
+      @keyframes marqueeScroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      .tilt-card {
+        transform-style: preserve-3d;
+        transition:
+          transform 0.2s ease-out,
+          border-color 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+      .tilt-card:hover {
+        border-color: rgba(34, 211, 238, 0.55);
+        box-shadow: 0 20px 40px -15px rgba(34, 211, 238, 0.25);
+      }
+
+      .btn-shimmer {
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-shimmer::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 60%;
+        height: 100%;
+        background: linear-gradient(
+          120deg,
+          transparent,
+          rgba(255, 255, 255, 0.35),
+          transparent
+        );
+        transition: all 0.6s ease;
+      }
+      .btn-shimmer:hover::before {
+        left: 140%;
+      }
+
+      .scan-laser {
+        position: absolute;
+        left: 8%;
+        right: 8%;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          #22d3ee,
+          #fff,
+          #22d3ee,
+          transparent
+        );
+        box-shadow: 0 0 12px #22d3ee;
+        animation: laserMove 2.2s ease-in-out infinite;
+        pointer-events: none;
+        z-index: 10;
+      }
+      @keyframes laserMove {
+        0%,
+        100% {
+          top: 15%;
+          opacity: 0.7;
+        }
+        50% {
+          top: 85%;
+          opacity: 1;
+        }
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #020617;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1e293b;
+        border-radius: 999px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #06b6d4;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-950 text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden cyber-grid"
+  >
+    <!-- SCROLL PROGRESS BAR -->
+    <div
+      id="scroll-progress"
+      class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 z-50 transition-all duration-75"
+      style="width: 0%"
+    ></div>
+
+    <!-- CURSOR SPOTLIGHT GLOW -->
+    <div
+      id="cursor-glow"
+      class="fixed w-[420px] h-[420px] rounded-full pointer-events-none -z-10 opacity-25 blur-3xl hidden md:block"
+      style="
+        background: radial-gradient(
+          circle,
+          rgba(34, 211, 238, 0.45) 0%,
+          rgba(59, 130, 246, 0.15) 45%,
+          transparent 70%
+        );
+        transform: translate(-50%, -50%);
+      "
+    ></div>
+
+    <!-- PARTICLE NETWORK CANVAS -->
+    <canvas
+      id="particle-canvas"
+      class="fixed inset-0 -z-10 pointer-events-none opacity-70"
+    ></canvas>
+
+    <!-- TOAST NOTIFICATION -->
+    <div
+      id="toast-box"
+      class="hidden fixed top-20 right-4 z-50 px-4 py-2.5 rounded-xl bg-slate-900 border border-cyan-500/50 text-cyan-300 text-xs font-semibold shadow-xl"
+    ></div>
+
+    <!-- NAVBAR -->
+    <header
+      class="fixed top-0 inset-x-0 z-40 bg-slate-950/80 backdrop-blur-xl border-b border-slate-800/80"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between"
+      >
+        <a
+          href="#hero"
+          class="flex items-center gap-3 font-bold text-base sm:text-lg tracking-tight text-white"
+        >
+          <div class="flex items-center gap-1.5">
+            <img
+              src="images/logo_prodi.png"
+              onerror="
+                if (!this.dataset.tried) {
+                  this.dataset.tried = 1;
+                  this.src = 'images/logo_prodi.jpg';
+                } else {
+                  this.style.display = 'none';
+                  document
+                    .getElementById('logo-fallback')
+                    .classList.remove('hidden');
+                }
+              "
+              alt="Logo Prodi SI"
+              class="h-8 w-8 object-contain rounded-lg bg-slate-900/90 p-0.5 border border-slate-700"
+            />
+            <span
+              id="logo-fallback"
+              class="hidden h-8 w-8 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-600 text-slate-950 font-extrabold text-xs flex items-center justify-center"
+              >SI</span
+            >
+            <img
+              src="images/logo_hmps.png"
+              onerror="
+                if (!this.dataset.tried) {
+                  this.dataset.tried = 1;
+                  this.src = 'images/logo_hmps.jpg';
+                } else {
+                  this.style.display = 'none';
+                }
+              "
+              alt="Logo HMPS SI"
+              class="h-8 w-8 object-contain rounded-lg bg-slate-900/90 p-0.5 border border-slate-700"
+            />
+          </div>
+          <span class="hidden sm:inline">Sistem Informasi</span>
+        </a>
+
+        <nav
+          class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300"
+        >
+          <a href="#ar-hub" class="hover:text-cyan-400 transition">AR Hub</a>
+          <a href="#profil" class="hover:text-cyan-400 transition"
+            >Visi & Misi</a
+          >
+          <a href="#kuis" class="hover:text-cyan-400 transition">Kuis Karir</a>
+          <a href="#karya" class="hover:text-cyan-400 transition">Karya Web</a>
+          <a href="#fasilitas" class="hover:text-cyan-400 transition"
+            >Fasilitas</a
+          >
+          <a href="#pmb" class="hover:text-cyan-400 transition">Info PMB</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button
+            onclick="toggleCmdModal(true)"
+            class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-slate-400 hover:text-cyan-300 text-xs font-mono-code transition cursor-pointer"
+          >
+            <span>Ctrl+K</span>
+          </button>
+
+          <button
+            onclick="openScannerModal()"
+            class="btn-shimmer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-slate-950 font-bold text-xs sm:text-sm transition cursor-pointer shadow-lg shadow-cyan-500/25"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.3"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3 7V5a2 2 0 0 1 2-2h2m10 0h2a2 2 0 0 1 2 2v2m0 10v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"
+              />
+            </svg>
+            <span>Scan QR AR</span>
+          </button>
+
+          <button
+            onclick="toggleMobileMenu()"
+            class="lg:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800 cursor-pointer"
+            aria-label="Menu"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown -->
+      <div
+        id="mobile-menu"
+        class="hidden lg:hidden border-t border-slate-800 bg-slate-950/95 px-4 py-4 space-y-2 text-sm"
+      >
+        <a
+          onclick="toggleMobileMenu()"
+          href="#ar-hub"
+          class="block py-2 text-slate-300 hover:text-cyan-400"
+          >AR Hub</a
+        >
+        <a
+          onclick="toggleMobileMenu()"
+          href="#profil"
+          class="block py-2 text-slate-300 hover:text-cyan-400"
+          >Visi & Misi</a
+        >
+        <a
+          onclick="toggleMobileMenu()"
+          href="#kuis"
+          class="block py-2 text-slate-300 hover:text-cyan-400"
+          >Kuis Karir</a
+        >
+        <a
+          onclick="toggleMobileMenu()"
+          href="#karya"
+          class="block py-2 text-slate-300 hover:text-cyan-400"
+          >Karya Web</a
+        >
+        <a
+          onclick="toggleMobileMenu()"
+          href="#fasilitas"
+          class="block py-2 text-slate-300 hover:text-cyan-400"
+          >Fasilitas</a
+        >
+        <a
+          onclick="toggleMobileMenu()"
+          href="#pmb"
+          class="block py-2 text-slate-300 hover:text-cyan-400"
+          >Info PMB</a
+        >
+      </div>
+    </header>
+
+    <main class="pt-16">
+      <!-- 1. HERO SECTION + INTERACTIVE CODE TERMINAL -->
+      <section id="hero" class="relative py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6">
+              <div
+                class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 mb-6"
+              >
+                <span class="relative flex h-2.5 w-2.5">
+                  <span
+                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
+                  ></span>
+                  <span
+                    class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"
+                  ></span>
+                </span>
+                <span
+                  >Akreditasi BAIK SEKALI • UIN Mahmud Yunus Batusangkar</span
+                >
+              </div>
+
+              <h1
+                class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-white leading-[1.12]"
+              >
+                Masa Depan Digital Dimulai di
+                <span class="text-gradient-animate block mt-1"
+                  >Sistem Informasi</span
+                >
+              </h1>
+
+              <p
+                class="mt-6 text-sm sm:text-base text-slate-400 leading-relaxed max-w-xl"
+              >
+                Integrasi teknologi terkini, pemrograman, analisis data, dan
+                nilai-nilai keislaman. Scan brosur fisik kami langsung lewat
+                kamera browser untuk melihat pengalaman
+                <strong class="text-cyan-300 font-semibold"
+                  >3D & Augmented Reality</strong
+                >.
+              </p>
+
+              <div class="mt-8 flex flex-wrap gap-3.5">
+                <button
+                  onclick="openScannerModal()"
+                  class="btn-shimmer inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-slate-950 font-bold text-sm transition cursor-pointer shadow-xl shadow-cyan-500/25"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3 7V5a2 2 0 0 1 2-2h2m10 0h2a2 2 0 0 1 2 2v2m0 10v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"
+                    />
+                  </svg>
+                  <span>Buka Kamera Scan QR</span>
+                </button>
+
+                <a
+                  href="https://asblr.com/h1LiLIO"
+                  target="_blank"
+                  class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-cyan-300 font-semibold text-sm border border-cyan-500/40 transition"
+                >
+                  <span>Buka AR Langsung ↗</span>
+                </a>
+              </div>
+
+              <div class="mt-10 grid grid-cols-3 gap-3 max-w-md">
+                <div
+                  class="p-3 rounded-xl bg-slate-900/70 border border-slate-800/80"
+                >
+                  <p class="text-lg font-extrabold text-cyan-400">
+                    Baik Sekali
+                  </p>
+                  <p class="text-[11px] text-slate-400">Akreditasi Prodi</p>
+                </div>
+                <div
+                  class="p-3 rounded-xl bg-slate-900/70 border border-slate-800/80"
+                >
+                  <p class="text-lg font-extrabold text-white">4 Jalur</p>
+                  <p class="text-[11px] text-slate-400">Seleksi PMB</p>
+                </div>
+                <div
+                  class="p-3 rounded-xl bg-slate-900/70 border border-slate-800/80"
+                >
+                  <p class="text-lg font-extrabold text-purple-400">WebAR</p>
+                  <p class="text-[11px] text-slate-400">Assemblr 3D</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive VS Code Terminal -->
+            <div class="lg:col-span-6">
+              <div
+                class="animate-float rounded-2xl bg-slate-900/90 border border-slate-700/80 shadow-2xl shadow-cyan-950/60 overflow-hidden backdrop-blur-xl"
+              >
+                <div
+                  class="flex items-center justify-between px-4 py-3 bg-slate-950/90 border-b border-slate-800"
+                >
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                  </div>
+                  <div
+                    class="flex items-center gap-1 text-[11px] sm:text-xs font-mono-code"
+                  >
+                    <button
+                      onclick="switchCode('python')"
+                      id="tab-python"
+                      class="px-2.5 py-1 rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 cursor-pointer"
+                    >
+                      ai_prodi.py
+                    </button>
+                    <button
+                      onclick="switchCode('web')"
+                      id="tab-web"
+                      class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white cursor-pointer"
+                    >
+                      webar.js
+                    </button>
+                    <button
+                      onclick="switchCode('sql')"
+                      id="tab-sql"
+                      class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white cursor-pointer"
+                    >
+                      karir.sql
+                    </button>
+                  </div>
+                  <button
+                    onclick="runTerminalDemo()"
+                    class="px-2.5 py-1 rounded-md bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 text-[11px] font-mono-code font-semibold cursor-pointer"
+                  >
+                    ▶ Run
+                  </button>
+                </div>
+                <div
+                  class="p-5 font-mono-code text-xs sm:text-[13px] leading-relaxed min-h-[245px] bg-slate-950/60 overflow-x-auto"
+                >
+                  <pre
+                    id="live-code-output"
+                    class="whitespace-pre-wrap typing-cursor"
+                  ></pre>
+                </div>
+                <div
+                  id="terminal-console"
+                  class="hidden border-t border-slate-800 bg-slate-950 px-5 py-3 font-mono-code text-xs text-emerald-400"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TECH MARQUEE -->
+      <div
+        class="border-y border-slate-800/80 bg-slate-900/40 backdrop-blur py-4 overflow-hidden"
+      >
+        <div
+          class="marquee-track flex items-center gap-8 text-xs sm:text-sm font-mono-code text-slate-400"
+        >
+          <span class="flex items-center gap-2"
+            ><span class="w-2 h-2 rounded-full bg-cyan-400"></span>PYTHON & DATA
+            SCIENCE</span
+          >
+          <span class="flex items-center gap-2"
+            ><span class="w-2 h-2 rounded-full bg-blue-400"></span>FULL-STACK
+            WEB DEV</span
+          >
+          <span class="flex items-center gap-2"
+            ><span class="w-2 h-2 rounded-full bg-purple-400"></span>AUGMENTED
+            REALITY (WEBAR)</span
+          >
+          <span class="flex items-center gap-2"
+            ><span class="w-2 h-2 rounded-full bg-emerald-400"></span>ENTERPRISE
+            ERP & BISNIS</span
+          >
+          <span class="flex items-center gap-2"
+            ><span class="w-2 h-2 rounded-full bg-amber-400"></span>DATABASE &
+            CLOUD</span
+          >
+          <span class="flex items-center gap-2"
+            ><span class="w-2 h-2 rounded-full bg-rose-400"></span>UI/UX
+            DESIGN</span
+          >
+          <span class="flex items-center gap-2"
+            ><span class="w-2 h-2 rounded-full bg-cyan-400"></span>PYTHON & DATA
+            SCIENCE</span
+          >
+          <span class="flex items-center gap-2"
+            ><span class="w-2 h-2 rounded-full bg-blue-400"></span>FULL-STACK
+            WEB DEV</span
+          >
+          <span class="flex items-center gap-2"
+            ><span class="w-2 h-2 rounded-full bg-purple-400"></span>AUGMENTED
+            REALITY (WEBAR)</span
+          >
+          <span class="flex items-center gap-2"
+            ><span class="w-2 h-2 rounded-full bg-emerald-400"></span>ENTERPRISE
+            ERP & BISNIS</span
+          >
+          <span class="flex items-center gap-2"
+            ><span class="w-2 h-2 rounded-full bg-amber-400"></span>DATABASE &
+            CLOUD</span
+          >
+          <span class="flex items-center gap-2"
+            ><span class="w-2 h-2 rounded-full bg-rose-400"></span>UI/UX
+            DESIGN</span
+          >
+        </div>
+      </div>
+
+      <!-- 2. AR EXPERIENCE HUB -->
+      <section id="ar-hub" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-5">
+              <span
+                class="text-xs font-bold uppercase tracking-widest text-cyan-400"
+                >Augmented Reality</span
+              >
+              <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-white">
+                AR Experience Hub
+              </h2>
+              <p class="mt-4 text-slate-400 text-sm leading-relaxed">
+                Putar dan perbesar objek 3D langsung dari viewport ini, atau
+                tekan tombol kamera untuk memindai QR Code Assemblr pada brosur
+                fisik kami.
+              </p>
+
+              <div class="mt-6 space-y-3 text-sm text-slate-300">
+                <div
+                  class="flex items-center gap-3 p-3 rounded-xl bg-slate-900/60 border border-slate-800/80"
+                >
+                  <span
+                    class="w-2.5 h-2.5 rounded-full bg-cyan-400 shrink-0"
+                  ></span>
+                  <span>Akses instan lewat browser tanpa install aplikasi</span>
+                </div>
+                <div
+                  class="flex items-center gap-3 p-3 rounded-xl bg-slate-900/60 border border-slate-800/80"
+                >
+                  <span
+                    class="w-2.5 h-2.5 rounded-full bg-purple-400 shrink-0"
+                  ></span>
+                  <span>Terhubung langsung ke proyek Assemblr 3D Prodi SI</span>
+                </div>
+              </div>
+
+              <div class="mt-8 flex flex-wrap gap-3">
+                <button
+                  onclick="openScannerModal()"
+                  class="btn-shimmer inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition cursor-pointer shadow-lg shadow-cyan-500/20"
+                >
+                  <span>Buka Kamera QR</span>
+                </button>
+                <a
+                  href="https://asblr.com/h1LiLIO"
+                  target="_blank"
+                  class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-cyan-300 font-semibold text-sm transition"
+                >
+                  <span>Buka AR di Tab Baru →</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div
+                class="relative rounded-2xl overflow-hidden border border-cyan-500/30 bg-slate-900/80 shadow-2xl shadow-cyan-950/50"
+              >
+                <div
+                  class="flex items-center justify-between px-4 py-2.5 bg-slate-950/90 border-b border-slate-800 text-xs text-slate-400 font-mono-code"
+                >
+                  <span class="flex items-center gap-2">
+                    <span
+                      class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"
+                    ></span>
+                    LIVE_ASSEMBLR_3D_VIEWPORT
+                  </span>
+                  <a
+                    href="https://asblr.com/h1LiLIO"
+                    target="_blank"
+                    class="text-cyan-400 hover:underline"
+                    >Fullscreen ↗</a
+                  >
+                </div>
+                <iframe
+                  src="https://v2.editor.assemblrworld.com/Embed/-2WL5CVXCbFxnzifsaq7"
+                  class="w-full h-[380px] sm:h-[440px] bg-slate-950"
+                  frameborder="0"
+                  allow="
+                    camera;
+                    microphone;
+                    gyroscope;
+                    accelerometer;
+                    magnetometer;
+                    xr-spatial-tracking;
+                    fullscreen;
+                  "
+                  allowfullscreen
+                >
+                </iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PROFIL: VISI, MISI, TUJUAN -->
+      <section id="profil" class="py-20 border-t border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span
+              class="text-xs font-bold uppercase tracking-widest text-cyan-400"
+              >Identitas Program Studi</span
+            >
+            <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-white">
+              Visi, Misi & Tujuan
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3 mb-8">
+            <button
+              onclick="switchProfilTab('visi')"
+              id="btn-tab-visi"
+              class="px-6 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/25"
+            >
+              Visi
+            </button>
+            <button
+              onclick="switchProfilTab('misi')"
+              id="btn-tab-misi"
+              class="px-6 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-slate-900/80 text-slate-300 border border-slate-800 hover:border-slate-700"
+            >
+              Misi (5)
+            </button>
+            <button
+              onclick="switchProfilTab('tujuan')"
+              id="btn-tab-tujuan"
+              class="px-6 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-slate-900/80 text-slate-300 border border-slate-800 hover:border-slate-700"
+            >
+              Tujuan (4)
+            </button>
+          </div>
+
+          <div
+            class="rounded-2xl bg-slate-900/75 backdrop-blur-xl border border-slate-800 p-6 sm:p-10 max-w-4xl mx-auto shadow-2xl"
+          >
+            <div id="panel-visi">
+              <span
+                class="inline-block px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 text-xs font-semibold mb-4"
+                >Visi Program Studi</span
+              >
+              <blockquote
+                class="text-lg sm:text-2xl font-bold text-white leading-relaxed"
+              >
+                "Unggul dalam Bidang Sistem Informasi yang bereputasi Global
+                yang Terintegrasi dengan Nilai-nilai Keislaman, Teknologi
+                Terkini, dan Kebutuhan Industri."
+              </blockquote>
+            </div>
+
+            <div id="panel-misi" class="hidden">
+              <span
+                class="inline-block px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 text-xs font-semibold mb-5"
+                >Misi Program Studi</span
+              >
+              <ol id="misi-list" class="space-y-3.5"></ol>
+            </div>
+
+            <div id="panel-tujuan" class="hidden">
+              <span
+                class="inline-block px-3 py-1 rounded-lg bg-blue-500/10 text-blue-400 text-xs font-semibold mb-5"
+                >Tujuan Program Studi</span
+              >
+              <ol id="tujuan-list" class="space-y-3.5"></ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. MINI-KUIS INTERAKTIF -->
+      <section id="kuis" class="py-20 border-t border-slate-800/60">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-10">
+            <span
+              class="text-xs font-bold uppercase tracking-widest text-purple-400"
+              >Interactive Career Matcher</span
+            >
+            <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-white">
+              Kamu Cocok Jadi Apa di SI?
+            </h2>
+            <p class="mt-2 text-sm text-slate-400">
+              Jawab 3 pertanyaan cepat untuk melihat rekomendasi profesi &
+              keahlianmu.
+            </p>
+          </div>
+
+          <div
+            class="rounded-3xl bg-slate-900/80 backdrop-blur-xl border border-purple-500/30 p-6 sm:p-10 shadow-2xl shadow-purple-950/30"
+          >
+            <div id="quiz-active">
+              <div class="mb-6">
+                <div
+                  class="flex justify-between text-xs font-mono-code text-slate-400 mb-2"
+                >
+                  <span id="quiz-step-label">PERTANYAAN 1 DARI 3</span>
+                  <span id="quiz-percent-label">33%</span>
+                </div>
+                <div
+                  class="w-full h-2 rounded-full bg-slate-800 overflow-hidden"
+                >
+                  <div
+                    id="quiz-progress-bar"
+                    class="h-full bg-gradient-to-r from-cyan-400 to-purple-500 transition-all duration-300"
+                    style="width: 33%"
+                  ></div>
+                </div>
+              </div>
+              <h3
+                id="quiz-question"
+                class="text-xl sm:text-2xl font-bold text-white mb-6"
+              ></h3>
+              <div id="quiz-options" class="grid sm:grid-cols-2 gap-3.5"></div>
+            </div>
+
+            <div id="quiz-result" class="hidden text-center">
+              <span
+                class="inline-block px-3.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-bold mb-4"
+                >HASIL REKOMENDASI KARIR</span
+              >
+              <h3
+                id="result-title"
+                class="text-2xl sm:text-3xl font-extrabold text-gradient-animate"
+              ></h3>
+              <p
+                id="result-desc"
+                class="mt-3 text-sm text-slate-300 max-w-xl mx-auto leading-relaxed"
+              ></p>
+              <div
+                id="result-skills"
+                class="mt-6 flex flex-wrap justify-center gap-2"
+              ></div>
+              <div class="mt-8 flex flex-wrap justify-center gap-3">
+                <button
+                  onclick="resetQuiz()"
+                  class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition cursor-pointer"
+                >
+                  Ulangi Kuis
+                </button>
+                <a
+                  href="https://pmb.uinmybatusangkar.ac.id/"
+                  target="_blank"
+                  class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold transition"
+                  >Daftar SI Sekarang →</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SHOWCASE KARYA WEB -->
+      <section id="karya" class="py-20 border-t border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="mb-12">
+            <span
+              class="text-xs font-bold uppercase tracking-widest text-cyan-400"
+              >Portfolio Mahasiswa</span
+            >
+            <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-white">
+              Karya Aplikasi Web
+            </h2>
+            <p class="mt-2 text-sm text-slate-400">
+              Klik kartu proyek untuk melihat detail fitur aplikasi.
+            </p>
+          </div>
+          <div id="projects-grid" class="grid md:grid-cols-2 gap-6"></div>
+        </div>
+      </section>
+
+      <!-- 6. FASILITAS (TANPA FOTO) -->
+      <section id="fasilitas" class="py-20 border-t border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span
+              class="text-xs font-bold uppercase tracking-widest text-cyan-400"
+              >Sarana Pendukung</span
+            >
+            <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-white">
+              Fasilitas Pembelajaran
+            </h2>
+          </div>
+          <div
+            id="fasilitas-grid"
+            class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"
+          ></div>
+        </div>
+      </section>
+
+      <!-- 7. INFO PMB & 4 JALUR MASUK -->
+      <section id="pmb" class="py-20 border-t border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span
+              class="text-xs font-bold uppercase tracking-widest text-cyan-400"
+              >Penerimaan Mahasiswa Baru</span
+            >
+            <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-white">
+              4 Jalur Masuk Program Studi
+            </h2>
+          </div>
+          <div
+            id="jalur-grid"
+            class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12"
+          ></div>
+
+          <div
+            class="rounded-3xl bg-gradient-to-r from-cyan-950/90 via-slate-900 to-indigo-950/90 border border-cyan-500/30 p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl"
+          >
+            <div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white">
+                Siap Bergabung di Sistem Informasi?
+              </h3>
+              <p class="mt-2 text-sm text-slate-300">
+                Cek jadwal pendaftaran resmi di portal PMB atau pantau kegiatan
+                kami di Instagram.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+              <a
+                href="https://pmb.uinmybatusangkar.ac.id/"
+                target="_blank"
+                class="btn-shimmer px-6 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-cyan-500/25"
+                >Daftar di Portal PMB</a
+              >
+              <a
+                href="https://instagram.com/hmpssi.uinmybsk"
+                target="_blank"
+                class="px-6 py-3.5 rounded-xl bg-slate-950/90 hover:bg-slate-800 text-white font-semibold text-sm border border-slate-700 transition"
+                >IG @hmpssi.uinmybsk</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800/80 bg-slate-950/90 py-10 mt-12">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-400"
+      >
+        <div class="flex items-center gap-3">
+          <img
+            src="images/logo_prodi.png"
+            onerror="this.style.display = 'none'"
+            alt="Logo Prodi"
+            class="h-8 w-8 object-contain"
+          />
+          <img
+            src="images/logo_hmps.png"
+            onerror="this.style.display = 'none'"
+            alt="Logo HMPS"
+            class="h-8 w-8 object-contain"
+          />
+          <span
+            >© 2026 Prodi Sistem Informasi UIN Mahmud Yunus Batusangkar</span
+          >
+        </div>
+        <a
+          href="https://instagram.com/hmpssi.uinmybsk"
+          target="_blank"
+          class="text-cyan-400 hover:underline font-medium"
+          >@hmpssi.uinmybsk</a
+        >
+      </div>
+    </footer>
+
+    <!-- MODAL DETAIL KARYA -->
+    <div
+      id="project-modal"
+      onclick="if (event.target === this) closeProjectModal();"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md"
+    >
+      <div
+        class="w-full max-w-lg rounded-2xl bg-slate-900 border border-cyan-500/30 p-6 sm:p-8 shadow-2xl"
+      >
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <span
+              id="modal-proj-tag"
+              class="px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 text-xs font-mono-code font-semibold"
+            ></span>
+            <h3
+              id="modal-proj-title"
+              class="mt-3 text-2xl font-bold text-white"
+            ></h3>
+          </div>
+          <button
+            onclick="closeProjectModal()"
+            class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer text-xl leading-none"
+          >
+            ×
+          </button>
+        </div>
+        <p
+          id="modal-proj-summary"
+          class="mt-4 text-sm text-slate-300 leading-relaxed"
+        ></p>
+        <div class="mt-6">
+          <p
+            class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3"
+          >
+            Fitur Utama
+          </p>
+          <ul id="modal-proj-features" class="space-y-2.5"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMAND PALETTE MODAL (Ctrl + K) -->
+    <div
+      id="cmd-modal"
+      onclick="if (event.target === this) toggleCmdModal(false);"
+      class="hidden fixed inset-0 z-50 flex items-start justify-center pt-24 p-4 bg-slate-950/80 backdrop-blur-md"
+    >
+      <div
+        class="w-full max-w-lg rounded-2xl bg-slate-900 border border-cyan-500/40 shadow-2xl overflow-hidden"
+      >
+        <div
+          class="flex items-center justify-between px-4 py-3 border-b border-slate-800"
+        >
+          <span class="text-xs font-mono-code text-cyan-400 font-bold"
+            >QUICK COMMAND PALETTE</span
+          >
+          <button
+            onclick="toggleCmdModal(false)"
+            class="text-xs font-mono-code px-2 py-0.5 rounded bg-slate-800 text-slate-400 cursor-pointer"
+          >
+            ESC
+          </button>
+        </div>
+        <div class="p-3 space-y-1.5 text-sm">
+          <button
+            onclick="
+              toggleCmdModal(false);
+              openScannerModal();
+            "
+            class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-cyan-500/15 text-slate-200 hover:text-cyan-300 flex items-center justify-between cursor-pointer transition"
+          >
+            <span>Buka Kamera Scan QR AR</span>
+            <span class="text-[11px] font-mono-code text-cyan-400">ACTION</span>
+          </button>
+          <a
+            onclick="toggleCmdModal(false)"
+            href="#kuis"
+            class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-slate-800 text-slate-200 flex items-center justify-between transition"
+          >
+            <span>Mulai Kuis Kecocokan Karir SI</span>
+            <span class="text-[11px] font-mono-code text-slate-500"
+              >SECTION</span
+            >
+          </a>
+          <a
+            onclick="toggleCmdModal(false)"
+            href="#pmb"
+            class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-slate-800 text-slate-200 flex items-center justify-between transition"
+          >
+            <span>Lihat 4 Jalur Masuk PMB</span>
+            <span class="text-[11px] font-mono-code text-slate-500"
+              >SECTION</span
+            >
+          </a>
+          <button
+            onclick="
+              copyPmbLink();
+              toggleCmdModal(false);
+            "
+            class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-slate-800 text-slate-200 flex items-center justify-between cursor-pointer transition"
+          >
+            <span>Salin Link Pendaftaran PMB</span>
+            <span class="text-[11px] font-mono-code text-emerald-400"
+              >COPY</span
+            >
+          </button>
+          <a
+            onclick="toggleCmdModal(false)"
+            href="https://asblr.com/h1LiLIO"
+            target="_blank"
+            class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-slate-800 text-slate-200 flex items-center justify-between transition"
+          >
+            <span>Buka Proyek Assemblr AR Langsung</span>
+            <span class="text-[11px] font-mono-code text-purple-400"
+              >EXTERNAL ↗</span
+            >
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLOATING SMART ASSISTANT -->
+    <div class="fixed bottom-5 right-5 z-40">
+      <div
+        id="chat-panel"
+        class="hidden mb-3 w-80 sm:w-96 rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-cyan-500/40 shadow-2xl overflow-hidden"
+      >
+        <div
+          class="px-4 py-3 bg-gradient-to-r from-cyan-950 to-slate-900 border-b border-slate-800 flex items-center justify-between"
+        >
+          <div class="flex items-center gap-2.5">
+            <span
+              class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"
+            ></span>
+            <div>
+              <p class="text-xs font-bold text-white">SI Smart Assistant</p>
+              <p class="text-[10px] text-cyan-300">
+                Tanya cepat seputar Prodi SI & AR
+              </p>
+            </div>
+          </div>
+          <button
+            onclick="toggleChat()"
+            class="text-slate-400 hover:text-white cursor-pointer text-lg leading-none"
+          >
+            ×
+          </button>
+        </div>
+        <div
+          id="chat-messages"
+          class="p-4 h-60 overflow-y-auto space-y-3 text-xs"
+        >
+          <div class="flex justify-start">
+            <div
+              class="bg-slate-800 text-slate-200 rounded-2xl rounded-tl-none px-3.5 py-2.5 max-w-[85%] leading-relaxed"
+            >
+              Halo! Klik salah satu pertanyaan cepat di bawah untuk info seputar
+              Prodi Sistem Informasi UINMY Batusangkar.
+            </div>
+          </div>
+        </div>
+        <div
+          class="p-3 border-t border-slate-800 bg-slate-950/70 flex flex-wrap gap-1.5"
+        >
+          <button
+            onclick="askBot('akreditasi')"
+            class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 text-[11px] cursor-pointer"
+          >
+            Akreditasi?
+          </button>
+          <button
+            onclick="askBot('coding')"
+            class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 text-[11px] cursor-pointer"
+          >
+            Harus bisa coding?
+          </button>
+          <button
+            onclick="askBot('jalur')"
+            class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 text-[11px] cursor-pointer"
+          >
+            Jalur masuk?
+          </button>
+          <button
+            onclick="askBot('ar')"
+            class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-cyan-300 text-[11px] cursor-pointer"
+          >
+            Cara pakai AR?
+          </button>
+        </div>
+      </div>
+
+      <button
+        onclick="toggleChat()"
+        class="ml-auto flex items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-slate-950 font-bold text-xs shadow-xl shadow-cyan-500/30 cursor-pointer transition"
+      >
+        <span>Tanya SI</span>
+      </button>
+    </div>
+
+    <!-- MODAL QR SCANNER -->
+    <div
+      id="scanner-modal"
+      onclick="if (event.target === this) closeScannerModal();"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md"
+    >
+      <div
+        class="relative w-full max-w-md rounded-2xl bg-slate-900 border border-cyan-500/40 p-6 shadow-2xl"
+      >
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-lg font-bold text-white">Scan QR Code AR</h3>
+            <p class="text-xs text-slate-400">
+              Arahkan kamera ke QR Assemblr pada brosur/poster.
+            </p>
+          </div>
+          <button
+            onclick="closeScannerModal()"
+            class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer text-xl leading-none"
+          >
+            ×
+          </button>
+        </div>
+        <div
+          class="relative rounded-xl overflow-hidden bg-slate-950 border border-slate-800 min-h-[280px]"
+        >
+          <div class="scan-laser"></div>
+          <div id="ar-qr-reader" class="w-full"></div>
+        </div>
+        <p
+          id="ar-qr-status"
+          class="mt-4 text-center text-xs text-cyan-400 font-medium"
+        >
+          Menyiapkan kamera...
+        </p>
+        <div class="mt-4 text-center">
+          <a
+            href="https://asblr.com/h1LiLIO"
+            target="_blank"
+            class="text-xs text-slate-400 hover:text-cyan-300 underline"
+          >
+            Atau buka AR langsung tanpa scan →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 100% VANILLA JAVASCRIPT (ZERO FRAMEWORK ERRORS) -->
+    <script>
+      // ===== DATA PRODI =====
+      const misiList = [
+        "Menyelenggarakan pendidikan yang bermutu dalam bidang sistem informasi dengan mengintegrasikan nilai-nilai keislaman.",
+        "Mengelola program studi secara profesional, kompeten, dan berdaya saing di tingkat nasional dan internasional.",
+        "Melaksanakan pengabdian kepada masyarakat yang berorientasi pada pengembangan ilmu pengetahuan dan teknologi di bidang Sistem Informasi.",
+        "Melaksanakan penelitian keilmuan Sistem Informasi yang integrative berorientasi pada pengembangan ilmu pengetahuan dan teknologi di bidang Sistem Informasi.",
+        "Menjalin kerjasama strategis dengan lembaga pemerintah, industri, dan institusi pendidikan dalam dan luar negeri.",
+      ];
+
+      const tujuanList = [
+        "Menghasilkan lulusan yang memiliki kompetensi tinggi dalam pengembangan dan penerapan Sistem Informasi yang relevan dengan kebutuhan industri dan ekonomi berbasis syariah.",
+        "Menghasilkan karya ilmiah yang inovatif dan berkontribusi pada pengembangan ilmu pengetahuan dan penerapannya di bidang ekonomi dan bisnis.",
+        "Meningkatkan peran serta dalam pengabdian kepada masyarakat melalui pemanfaatan teknologi informasi yang mendukung pengembangan ekonomi berbasis keislaman.",
+        "Mewujudkan tata kelola program studi yang transparan, akuntabel, dan berkeadilan dalam setiap aspek operasional dan akademik.",
+      ];
+
+      const webProjects = [
+        {
+          title: "Sistem Informasi Manajemen Koperasi",
+          tag: "PHP • MySQL • Web App",
+          summary:
+            "Aplikasi web multi-role untuk mengelola keanggotaan, simpanan, dan pencatatan pinjaman koperasi secara transparan.",
+          features: [
+            "Role-based access (Admin & Anggota)",
+            "Pencatatan simpanan & angsuran otomatis",
+            "Laporan keuangan real-time",
+          ],
+        },
+        {
+          title: "Platform Direktori Agrotech & UMKM",
+          tag: "Full-Stack Web",
+          summary:
+            "Web direktori yang menghubungkan pelaku usaha lokal dan petani dengan pengepul terverifikasi secara digital.",
+          features: [
+            "Pencarian & filter komoditas cepat",
+            "Profil mitra terverifikasi",
+            "Integrasi kontak WhatsApp langsung",
+          ],
+        },
+        {
+          title: "Web Analitik Prediksi Pelanggan",
+          tag: "Data Mining • Naive Bayes",
+          summary:
+            "Sistem pendukung keputusan berbasis web menggunakan metode Naive Bayes untuk memprediksi keputusan pembelian ulang pelanggan.",
+          features: [
+            "Import dataset Excel (.xlsx)",
+            "Perhitungan probabilitas otomatis",
+            "Dashboard klasifikasi interaktif",
+          ],
+        },
+        {
+          title: "E-Catalog & Sistem Informasi Klinik",
+          tag: "Web Development",
+          summary:
+            "Pengembangan aplikasi katalog produk digital serta sistem administrasi data pasien dan rekam medis berbasis web.",
+          features: [
+            "Antarmuka responsif mobile-first",
+            "Autentikasi & manajemen data CRUD",
+            "Pencarian cepat & terstruktur",
+          ],
+        },
+      ];
+
+      const fasilitasList = [
+        {
+          title: "Laboratorium Komputer",
+          desc: "Ruang praktikum pemrograman, basis data, dan pengembangan sistem informasi.",
+        },
+        {
+          title: "Akses Jaringan & Wi-Fi",
+          desc: "Koneksi internet kampus untuk mendukung riset, cloud computing, dan kolaborasi.",
+        },
+        {
+          title: "Perpustakaan & E-Journal",
+          desc: "Akses referensi buku teknologi informasi, jurnal nasional, dan repositori ilmiah.",
+        },
+        {
+          title: "Ruang Kelas & Komunitas",
+          desc: "Ruang kuliah multimedia serta wadah pengembangan diri melalui HMPS SI.",
+        },
+      ];
+
+      const jalurMasuk = [
+        {
+          no: "01",
+          name: "SNBP",
+          desc: "Seleksi Nasional Berdasarkan Prestasi akademik dan non-akademik tanpa tes tertulis.",
+        },
+        {
+          no: "02",
+          name: "SNBT",
+          desc: "Seleksi Nasional Berdasarkan Tes (UTBK) tingkat nasional secara serentak.",
+        },
+        {
+          no: "03",
+          name: "Mandiri Wilayah Barat",
+          desc: "Seleksi Mandiri Perguruan Tinggi Negeri konsorsium wilayah barat (SMMPTN-Barat).",
+        },
+        {
+          no: "04",
+          name: "Mandiri Reguler",
+          desc: "Jalur seleksi mandiri yang diselenggarakan langsung oleh UIN Mahmud Yunus Batusangkar.",
+        },
+      ];
+
+      // ===== RENDER STATIC LISTS =====
+      document.getElementById("misi-list").innerHTML = misiList
+        .map(
+          (item, i) => `
+            <li class="flex items-start gap-4 p-4 rounded-xl bg-slate-950/75 border border-slate-800/90">
+                <span class="w-7 h-7 rounded-lg bg-cyan-500/15 text-cyan-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                <p class="text-sm text-slate-300 leading-relaxed">${item}</p>
+            </li>`,
+        )
+        .join("");
+
+      document.getElementById("tujuan-list").innerHTML = tujuanList
+        .map(
+          (item, i) => `
+            <li class="flex items-start gap-4 p-4 rounded-xl bg-slate-950/75 border border-slate-800/90">
+                <span class="w-7 h-7 rounded-lg bg-blue-500/15 text-blue-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                <p class="text-sm text-slate-300 leading-relaxed">${item}</p>
+            </li>`,
+        )
+        .join("");
+
+      document.getElementById("projects-grid").innerHTML = webProjects
+        .map(
+          (p, i) => `
+            <div onclick="openProjectModal(${i})" class="tilt-card group p-6 rounded-2xl bg-slate-900/75 backdrop-blur-xl border border-slate-800 cursor-pointer flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 text-xs font-mono-code font-semibold">${p.tag}</span>
+                        <span class="text-slate-500 group-hover:text-cyan-400 transition">→</span>
+                    </div>
+                    <h3 class="mt-4 text-xl font-bold text-white group-hover:text-cyan-300 transition">${p.title}</h3>
+                    <p class="mt-2 text-sm text-slate-400 leading-relaxed">${p.summary}</p>
+                </div>
+                <p class="mt-5 text-xs font-semibold text-cyan-400">Lihat detail fitur →</p>
+            </div>`,
+        )
+        .join("");
+
+      document.getElementById("fasilitas-grid").innerHTML = fasilitasList
+        .map(
+          (f, i) => `
+            <div class="tilt-card p-6 rounded-2xl bg-slate-900/70 backdrop-blur-xl border border-slate-800">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center mb-4 font-mono-code font-bold text-sm">0${i + 1}</div>
+                <h3 class="font-bold text-white">${f.title}</h3>
+                <p class="mt-2 text-xs text-slate-400 leading-relaxed">${f.desc}</p>
+            </div>`,
+        )
+        .join("");
+
+      document.getElementById("jalur-grid").innerHTML = jalurMasuk
+        .map(
+          (j) => `
+            <div class="tilt-card p-6 rounded-2xl bg-slate-900/75 backdrop-blur-xl border border-slate-800">
+                <span class="text-xs font-mono-code font-bold text-cyan-400 tracking-widest">JALUR ${j.no}</span>
+                <h3 class="mt-2 text-lg font-bold text-white">${j.name}</h3>
+                <p class="mt-2 text-xs text-slate-400 leading-relaxed">${j.desc}</p>
+            </div>`,
+        )
+        .join("");
+
+      // ===== TABS VISI MISI TUJUAN =====
+      function switchProfilTab(tab) {
+        ["visi", "misi", "tujuan"].forEach((t) => {
+          document
+            .getElementById("panel-" + t)
+            .classList.toggle("hidden", t !== tab);
+          const btn = document.getElementById("btn-tab-" + t);
+          btn.className =
+            t === tab
+              ? "px-6 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/25"
+              : "px-6 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-slate-900/80 text-slate-300 border border-slate-800 hover:border-slate-700";
+        });
+      }
+
+      // ===== MODAL KARYA =====
+      function openProjectModal(index) {
+        const p = webProjects[index];
+        document.getElementById("modal-proj-tag").textContent = p.tag;
+        document.getElementById("modal-proj-title").textContent = p.title;
+        document.getElementById("modal-proj-summary").textContent = p.summary;
+        document.getElementById("modal-proj-features").innerHTML = p.features
+          .map(
+            (f) => `
+                <li class="flex items-center gap-2.5 text-sm text-slate-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span><span>${f}</span>
+                </li>`,
+          )
+          .join("");
+        document.getElementById("project-modal").classList.remove("hidden");
+      }
+      function closeProjectModal() {
+        document.getElementById("project-modal").classList.add("hidden");
+      }
+
+      // ===== MINI-KUIS KARIR =====
+      const quizQuestions = [
+        {
+          q: "Kalau bikin proyek tim di kampus, bagian mana yang paling seru buat kamu?",
+          options: [
+            {
+              label: "Ngoding & bangun sistemnya",
+              sub: "Bikin fitur web jalan dari nol",
+              role: "web",
+            },
+            {
+              label: "Rancang alur & strategi bisnis",
+              sub: "Memetakan kebutuhan user & proses",
+              role: "analyst",
+            },
+            {
+              label: "Desain tampilan & animasi",
+              sub: "Bikin UI estetik dan nyaman dipakai",
+              role: "uiux",
+            },
+            {
+              label: "Olah data & prediksi angka",
+              sub: "Cari pola cerdas dari kumpulan data",
+              role: "data",
+            },
+          ],
+        },
+        {
+          q: "Tools apa yang paling bikin kamu penasaran untuk dikuasai?",
+          options: [
+            {
+              label: "VS Code, PHP, Laravel & JS",
+              sub: "Full-stack web development",
+              role: "web",
+            },
+            {
+              label: "Odoo ERP & Diagram Sistem",
+              sub: "Enterprise architecture",
+              role: "analyst",
+            },
+            {
+              label: "Figma & Prototyping 3D/AR",
+              sub: "Visual & user experience",
+              role: "uiux",
+            },
+            {
+              label: "Python, SQL & Machine Learning",
+              sub: "Data analytics & AI",
+              role: "data",
+            },
+          ],
+        },
+        {
+          q: "Target karir impianmu setelah lulus dari Sistem Informasi?",
+          options: [
+            {
+              label: "Software / Web Developer",
+              sub: "Membangun aplikasi skala industri",
+              role: "web",
+            },
+            {
+              label: "System / Business Analyst",
+              sub: "Jembatan antara tim IT dan bisnis",
+              role: "analyst",
+            },
+            {
+              label: "UI/UX & Product Designer",
+              sub: "Merancang produk digital modern",
+              role: "uiux",
+            },
+            {
+              label: "Data Analyst / AI Specialist",
+              sub: "Mengambil keputusan berbasis data",
+              role: "data",
+            },
+          ],
+        },
+      ];
+      const roleProfiles = {
+        web: {
+          title: "Full-Stack Web Developer",
+          desc: "Kamu cocok membangun aplikasi web modern, sistem manajemen, hingga integrasi WebAR.",
+          skills: ["HTML/CSS/JS", "PHP & Laravel", "MySQL", "REST API"],
+        },
+        analyst: {
+          title: "System & Business Analyst",
+          desc: "Kamu punya insting kuat menghubungkan kebutuhan bisnis dengan solusi teknologi.",
+          skills: [
+            "Analisis Sistem",
+            "Enterprise ERP",
+            "Manajemen Proyek",
+            "Bisnis Digital",
+          ],
+        },
+        uiux: {
+          title: "UI/UX & Interactive Designer",
+          desc: "Kamu peka terhadap estetika dan kenyamanan pengguna dalam produk digital & AR.",
+          skills: [
+            "Figma",
+            "Design Thinking",
+            "User Research",
+            "Interactive Web",
+          ],
+        },
+        data: {
+          title: "Data & Analytics Specialist",
+          desc: "Kamu suka memecahkan masalah dengan logika, data mining, dan kecerdasan buatan.",
+          skills: [
+            "Python",
+            "SQL & Database",
+            "Data Mining",
+            "Naive Bayes / AI",
+          ],
+        },
+      };
+
+      let quizStep = 0;
+      let quizScores = { web: 0, analyst: 0, uiux: 0, data: 0 };
+
+      function renderQuiz() {
+        const q = quizQuestions[quizStep];
+        const pct = Math.round(((quizStep + 1) / quizQuestions.length) * 100);
+        document.getElementById("quiz-step-label").textContent =
+          `PERTANYAAN ${quizStep + 1} DARI ${quizQuestions.length}`;
+        document.getElementById("quiz-percent-label").textContent = pct + "%";
+        document.getElementById("quiz-progress-bar").style.width = pct + "%";
+        document.getElementById("quiz-question").textContent = q.q;
+        document.getElementById("quiz-options").innerHTML = q.options
+          .map(
+            (opt) => `
+                <button onclick="answerQuiz('${opt.role}')" class="text-left p-4 rounded-xl bg-slate-950/80 hover:bg-cyan-500/10 border border-slate-800 hover:border-cyan-400/60 transition cursor-pointer group">
+                    <p class="text-sm font-semibold text-white group-hover:text-cyan-300 transition">${opt.label}</p>
+                    <p class="text-xs text-slate-400 mt-1">${opt.sub}</p>
+                </button>`,
+          )
+          .join("");
+      }
+
+      function answerQuiz(role) {
+        quizScores[role]++;
+        if (quizStep < quizQuestions.length - 1) {
+          quizStep++;
+          renderQuiz();
+        } else {
+          const topRole = Object.keys(quizScores).reduce((a, b) =>
+            quizScores[a] >= quizScores[b] ? a : b,
+          );
+          const res = roleProfiles[topRole];
+          document.getElementById("quiz-active").classList.add("hidden");
+          document.getElementById("quiz-result").classList.remove("hidden");
+          document.getElementById("result-title").textContent = res.title;
+          document.getElementById("result-desc").textContent = res.desc;
+          document.getElementById("result-skills").innerHTML = res.skills
+            .map(
+              (s) =>
+                `<span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-cyan-300 text-xs font-mono-code">${s}</span>`,
+            )
+            .join("");
+        }
+      }
+
+      function resetQuiz() {
+        quizStep = 0;
+        quizScores = { web: 0, analyst: 0, uiux: 0, data: 0 };
+        document.getElementById("quiz-result").classList.add("hidden");
+        document.getElementById("quiz-active").classList.remove("hidden");
+        renderQuiz();
+      }
+      renderQuiz();
+
+      // ===== NAVBAR, CMD PALETTE, CHAT, TOAST =====
+      function toggleMobileMenu() {
+        document.getElementById("mobile-menu").classList.toggle("hidden");
+      }
+      function toggleCmdModal(show) {
+        document.getElementById("cmd-modal").classList.toggle("hidden", !show);
+      }
+      function toggleChat() {
+        document.getElementById("chat-panel").classList.toggle("hidden");
+      }
+      function showToast(msg) {
+        const box = document.getElementById("toast-box");
+        box.textContent = msg;
+        box.classList.remove("hidden");
+        setTimeout(() => box.classList.add("hidden"), 2500);
+      }
+      function copyPmbLink() {
+        if (navigator.clipboard)
+          navigator.clipboard.writeText("https://pmb.uinmybatusangkar.ac.id/");
+        showToast("Link PMB berhasil disalin!");
+      }
+
+      function askBot(topic) {
+        const qa = {
+          akreditasi: {
+            q: "Akreditasi Prodi SI apa?",
+            a: "Program Studi Sistem Informasi UIN Mahmud Yunus Batusangkar sudah terakreditasi BAIK SEKALI.",
+          },
+          coding: {
+            q: "Apakah harus bisa coding dulu?",
+            a: "Tidak harus! Semua materi pemrograman web, basis data, dan analisis sistem diajarkan mulai dari dasar.",
+          },
+          jalur: {
+            q: "Jalur masuknya apa saja?",
+            a: "Ada 4 jalur resmi: SNBP, SNBT, Mandiri Wilayah Barat (SMMPTN-Barat), dan Mandiri Reguler via pmb.uinmybatusangkar.ac.id.",
+          },
+          ar: {
+            q: "Bagaimana cara pakai fitur AR?",
+            a: 'Klik tombol "Scan QR AR" di atas untuk scan brosur fisik, atau langsung putar objek 3D di bagian AR Experience Hub!',
+          },
+        };
+        const box = document.getElementById("chat-messages");
+        box.innerHTML += `<div class="flex justify-end"><div class="bg-cyan-500 text-slate-950 font-semibold rounded-2xl rounded-tr-none px-3.5 py-2.5 max-w-[85%] leading-relaxed">${qa[topic].q}</div></div>`;
+        box.scrollTop = box.scrollHeight;
+        setTimeout(() => {
+          box.innerHTML += `<div class="flex justify-start"><div class="bg-slate-800 text-slate-200 rounded-2xl rounded-tl-none px-3.5 py-2.5 max-w-[85%] leading-relaxed">${qa[topic].a}</div></div>`;
+          box.scrollTop = box.scrollHeight;
+        }, 250);
+      }
+
+      // Keyboard shortcuts
+      window.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          const isHidden = document
+            .getElementById("cmd-modal")
+            .classList.contains("hidden");
+          toggleCmdModal(isHidden);
+        }
+        if (e.key === "Escape") {
+          toggleCmdModal(false);
+          closeProjectModal();
+          closeScannerModal();
+        }
+      });
+
+      // ===== SCROLL PROGRESS & CURSOR GLOW =====
+      window.addEventListener("scroll", () => {
+        const top =
+          document.documentElement.scrollTop || document.body.scrollTop;
+        const height =
+          document.documentElement.scrollHeight -
+          document.documentElement.clientHeight;
+        document.getElementById("scroll-progress").style.width =
+          (height > 0 ? (top / height) * 100 : 0) + "%";
+      });
+
+      const glowEl = document.getElementById("cursor-glow");
+      window.addEventListener("mousemove", (e) => {
+        if (glowEl) {
+          glowEl.style.left = e.clientX + "px";
+          glowEl.style.top = e.clientY + "px";
+        }
+        document.querySelectorAll(".tilt-card").forEach((card) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left,
+            y = e.clientY - rect.top;
+          if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
+            const rx = (y / rect.height - 0.5) * -10;
+            const ry = (x / rect.width - 0.5) * 10;
+            card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+          } else {
+            card.style.transform =
+              "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)";
+          }
+        });
+      });
+
+      // ===== LIVE CODE TERMINAL =====
+      const codeTokens = {
+        python: [
+          { t: "# Sistem Informasi UINMY Batusangkar\n", c: "text-slate-500" },
+          { t: "import ", c: "text-purple-400" },
+          { t: "future_tech ", c: "text-cyan-300" },
+          { t: "as ", c: "text-purple-400" },
+          { t: "ft\n\n", c: "text-cyan-300" },
+          { t: "class ", c: "text-purple-400" },
+          { t: "SistemInformasi", c: "text-amber-300" },
+          { t: ":\n", c: "text-slate-300" },
+          { t: "    akreditasi = ", c: "text-slate-300" },
+          { t: '"Baik Sekali"\n', c: "text-emerald-400" },
+          { t: "    jalur_pmb  = ", c: "text-slate-300" },
+          { t: '["SNBP", "SNBT", "Mandiri"]\n\n', c: "text-emerald-400" },
+          { t: "    def ", c: "text-purple-400" },
+          { t: "build_future", c: "text-blue-400" },
+          { t: "(self, mahasiswa):\n", c: "text-slate-300" },
+          { t: "        return ", c: "text-purple-400" },
+          {
+            t: 'f"{mahasiswa} -> Global Tech Leader!"\n',
+            c: "text-emerald-400",
+          },
+        ],
+        web: [
+          { t: "// Integrasi WebAR Assemblr Scanner\n", c: "text-slate-500" },
+          { t: "const ", c: "text-purple-400" },
+          { t: "arLink = ", c: "text-slate-200" },
+          { t: '"https://asblr.com/h1LiLIO"', c: "text-emerald-400" },
+          { t: ";\n", c: "text-slate-300" },
+          { t: "const ", c: "text-purple-400" },
+          { t: "scanner = ", c: "text-slate-200" },
+          { t: "new ", c: "text-purple-400" },
+          { t: "Html5Qrcode", c: "text-amber-300" },
+          { t: '("ar-qr-reader");\n\n', c: "text-emerald-400" },
+          { t: "scanner.", c: "text-slate-200" },
+          { t: "start", c: "text-blue-400" },
+          { t: "({ facingMode: ", c: "text-slate-300" },
+          { t: '"environment"', c: "text-emerald-400" },
+          { t: " }, (url) => {\n", c: "text-slate-300" },
+          { t: "    window.location.href = url;\n", c: "text-cyan-300" },
+          { t: "});\n", c: "text-slate-300" },
+        ],
+        sql: [
+          { t: "-- Query Prospek Karir Lulusan SI\n", c: "text-slate-500" },
+          { t: "SELECT ", c: "text-purple-400" },
+          { t: "profesi, skill_utama\n", c: "text-cyan-300" },
+          { t: "FROM ", c: "text-purple-400" },
+          { t: "karir_sistem_informasi\n", c: "text-amber-300" },
+          { t: "WHERE ", c: "text-purple-400" },
+          { t: "akreditasi = ", c: "text-slate-300" },
+          { t: "'Baik Sekali'\n", c: "text-emerald-400" },
+          { t: "ORDER BY ", c: "text-purple-400" },
+          { t: "peluang_kerja ", c: "text-cyan-300" },
+          { t: "DESC", c: "text-purple-400" },
+          { t: ";\n", c: "text-slate-300" },
+        ],
+      };
+      const runOutputs = {
+        python:
+          ">>> [OK] SistemInformasi.build_future('Kamu') => 'Kamu -> Global Tech Leader!' (0.02s)",
+        web: ">>> [AR READY] Assemblr WebAR connected: https://asblr.com/h1LiLIO",
+        sql: ">>> [4 ROWS] Web Developer | System Analyst | Data Specialist | UI/UX Designer",
+      };
+
+      let activeLang = "python",
+        typingTimer = null;
+      function typeTokenizedCode(lang) {
+        clearInterval(typingTimer);
+        const container = document.getElementById("live-code-output");
+        const consoleBox = document.getElementById("terminal-console");
+        container.innerHTML = "";
+        consoleBox.classList.add("hidden");
+        const tokens = codeTokens[lang];
+        let tokenIdx = 0,
+          charIdx = 0,
+          currentSpan = null;
+        typingTimer = setInterval(() => {
+          if (tokenIdx >= tokens.length) {
+            clearInterval(typingTimer);
+            return;
+          }
+          if (charIdx === 0) {
+            currentSpan = document.createElement("span");
+            currentSpan.className = tokens[tokenIdx].c;
+            container.appendChild(currentSpan);
+          }
+          currentSpan.textContent += tokens[tokenIdx].t.charAt(charIdx);
+          charIdx++;
+          if (charIdx >= tokens[tokenIdx].t.length) {
+            tokenIdx++;
+            charIdx = 0;
+          }
+        }, 18);
+      }
+      function switchCode(lang) {
+        activeLang = lang;
+        ["python", "web", "sql"].forEach((id) => {
+          document.getElementById("tab-" + id).className =
+            id === lang
+              ? "px-2.5 py-1 rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 cursor-pointer"
+              : "px-2.5 py-1 rounded-md text-slate-400 hover:text-white cursor-pointer";
+        });
+        typeTokenizedCode(lang);
+      }
+      function runTerminalDemo() {
+        const consoleBox = document.getElementById("terminal-console");
+        consoleBox.classList.remove("hidden");
+        consoleBox.textContent = "Running " + activeLang + "...";
+        setTimeout(() => {
+          consoleBox.textContent = runOutputs[activeLang];
+        }, 350);
+      }
+      typeTokenizedCode("python");
+
+      // ===== PARTICLE NETWORK CANVAS =====
+      const canvas = document.getElementById("particle-canvas");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+      const mouse = { x: null, y: null, radius: 140 };
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeCanvas);
+      window.addEventListener("mousemove", (e) => {
+        mouse.x = e.x;
+        mouse.y = e.y;
+      });
+      window.addEventListener("mouseout", () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+      resizeCanvas();
+
+      for (let i = 0; i < 65; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.7,
+          vy: (Math.random() - 0.5) * 0.7,
+          size: Math.random() * 2 + 1,
+        });
+      }
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particles.length; i++) {
+          let p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+          ctx.fillStyle = "rgba(34, 211, 238, 0.75)";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          for (let j = i + 1; j < particles.length; j++) {
+            let p2 = particles[j],
+              dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 125) {
+              ctx.strokeStyle = `rgba(34, 211, 238, ${0.16 - dist / 800})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.stroke();
+            }
+          }
+          if (
+            mouse.x !== null &&
+            Math.hypot(p.x - mouse.x, p.y - mouse.y) < mouse.radius
+          ) {
+            ctx.strokeStyle = "rgba(168, 85, 247, 0.35)";
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+        }
+        requestAnimationFrame(animateParticles);
+      }
+      animateParticles();
+
+      // ===== QR SCANNER =====
+      let html5QrCodeInstance = null;
+      function openScannerModal() {
+        document.getElementById("scanner-modal").classList.remove("hidden");
+        startQrScanner();
+      }
+      function closeScannerModal() {
+        stopQrScanner();
+        document.getElementById("scanner-modal").classList.add("hidden");
+      }
+      function startQrScanner() {
+        const statusEl = document.getElementById("ar-qr-status");
+        if (typeof Html5Qrcode === "undefined") {
+          statusEl.innerText =
+            "Library scanner gagal dimuat. Pastikan ada koneksi internet.";
+          return;
+        }
+        statusEl.innerText = "Meminta izin akses kamera...";
+        if (!html5QrCodeInstance)
+          html5QrCodeInstance = new Html5Qrcode("ar-qr-reader");
+        html5QrCodeInstance
+          .start(
+            { facingMode: "environment" },
+            { fps: 10, qrbox: { width: 220, height: 220 } },
+            (decodedText) => {
+              statusEl.innerText = "QR Terdeteksi! Membuka AR...";
+              stopQrScanner().then(() => {
+                if (
+                  decodedText.startsWith("http://") ||
+                  decodedText.startsWith("https://")
+                ) {
+                  window.location.href = decodedText;
+                } else {
+                  statusEl.innerText = "QR terbaca (bukan URL): " + decodedText;
+                }
+              });
+            },
+            () => {},
+          )
+          .then(() => {
+            statusEl.innerText = "Kamera aktif. Arahkan ke QR Code Assemblr.";
+          })
+          .catch(() => {
+            statusEl.innerText =
+              "Kamera diblokir browser. Upload ke HTTPS (Netlify/GitHub Pages) untuk tes di HP.";
+          });
+      }
+      function stopQrScanner() {
+        if (html5QrCodeInstance && html5QrCodeInstance.isScanning) {
+          return html5QrCodeInstance.stop().catch(() => {});
+        }
+        return Promise.resolve();
+      }
+    </script>
+  </body>
+</html>
